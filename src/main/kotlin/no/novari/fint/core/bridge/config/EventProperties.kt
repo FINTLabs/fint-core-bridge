@@ -7,7 +7,8 @@ import java.time.Duration
 
 /**
  * How often a GET_ALL event is sent to the SSE emitters.
- * The standard core 1 setup is an [interval] of 15 minutes and [gap] of 100 seconds.
+ * The [interval] is how often we start the sending of the GET_ALL events.
+ * The [gap] is the gap between each resource's GET_ALL event.
  */
 @ConfigurationProperties("fint.bridge.event")
 data class EventProperties(
