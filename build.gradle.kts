@@ -17,10 +17,12 @@ java {
 
 repositories {
 	mavenCentral()
+	maven { url = uri("https://repo.fintlabs.no/releases") }
 }
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter")
+	implementation("no.fint:fint-event-model:3.0.1")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
