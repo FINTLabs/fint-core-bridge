@@ -2,10 +2,18 @@ package no.novari.fint.core.bridge.config
 
 import no.novari.fint.core.model.FintModel
 import org.springframework.boot.context.properties.ConfigurationProperties
+import java.time.Duration
 
+
+/**
+ * How often a GET_ALL event is sent to the SSE emitters.
+ * The standard core 1 setup is an [interval] of 15 minutes and [gap] of 100 seconds.
+ */
 @ConfigurationProperties("fint.bridge.event")
 data class EventProperties(
     val components: List<Component> = listOf(),
+    val interval: Duration = Duration.ofMinutes(15),
+    val gap: Duration = Duration.ofSeconds(100)
 )
 
 data class Component(
