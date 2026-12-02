@@ -3,7 +3,7 @@ package no.novari.fint.core.bridge.sse
 import java.util.concurrent.ConcurrentLinkedDeque
 
 class FintSseEmitters {
-    val maxSize: Int = 0
+    val maxSize: Int = 5
     val emitters: ConcurrentLinkedDeque<FintSseEmitter> = ConcurrentLinkedDeque()
 
     fun add(emitter: FintSseEmitter?) {
