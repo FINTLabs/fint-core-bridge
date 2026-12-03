@@ -2,7 +2,7 @@ package no.novari.fint.core.bridge.event
 
 import no.fint.event.model.Event
 import no.novari.fint.core.bridge.config.EventProperties
-import no.novari.fint.core.bridge.sse.SseService
+import no.novari.fint.core.bridge.sse.SseStore
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.scheduling.TaskScheduler
 import org.springframework.stereotype.Component
@@ -13,7 +13,7 @@ class EventScheduler(
     private val eventProperties: EventProperties,
     @Qualifier("taskScheduler") private val taskScheduler: TaskScheduler,
     private val eventStore: EventStore,
-    private val sseService: SseService,
+    private val sseStore: SseStore,
 ) {
     /**
      * Schedules the GET_ALL events in the same way as a Core 1 consumer.
@@ -46,8 +46,7 @@ class EventScheduler(
         orgId: String,
     ) {
         val event = Event<Any>(orgId, component, "GET_ALL_${resourceName.uppercase()}", "CACHE_SERVICE")
-
         eventStore.add(event)
-        sseService.broadcast(event)
+        sseStore.getAll(orgId)?.broadcast(event)
     }
 }
