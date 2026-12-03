@@ -14,12 +14,6 @@ data class EventProperties(
     val components: List<Component> = listOf(),
     val interval: Duration = Duration.ofMinutes(15),
     val gap: Duration = Duration.ofSeconds(100),
-    val cache: CacheProperties = CacheProperties(),
-)
-
-data class CacheProperties(
-    val initialTtl: Duration = Duration.ofMinutes(2),
-    val updateTtl: Duration = Duration.ofMinutes(15),
 )
 
 data class Component(
