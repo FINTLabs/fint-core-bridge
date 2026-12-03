@@ -13,3 +13,18 @@ interface SseStore {
 
     fun getAll(orgId: String): FintSseEmitters?
 }
+
+@ConsistentCopyVisibility
+data class SubscriptionKey private constructor(
+    val domainName: String,
+    val packageName: String,
+    val orgId: String,
+) {
+    companion object {
+        fun of(
+            domainName: String,
+            packageName: String,
+            orgId: String,
+        ) = SubscriptionKey(domainName.lowercase(), packageName.lowercase(), orgId)
+    }
+}
