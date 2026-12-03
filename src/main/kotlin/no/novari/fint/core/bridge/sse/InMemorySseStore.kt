@@ -7,16 +7,23 @@ import java.util.concurrent.ConcurrentHashMap
 class InMemorySseStore : SseStore {
     val emitters: ConcurrentHashMap<String, FintSseEmitters> = ConcurrentHashMap()
 
-    override fun get(orgId: String, id: String): FintSseEmitter? = emitters[orgId]?.get(id)
+    override fun get(
+        orgId: String,
+        id: String,
+    ): FintSseEmitter? = emitters[orgId]?.get(id)
 
     /**
      * Adds an emitter to an existing [FintSseEmitters] or creates a new one.
      * We use '!!' at the end of the function because we will always return a [FintSseEmitters].
      * It has to be there because [ConcurrentHashMap] is a Java API, therefore always returns nullable types.
      */
-    override fun add(orgId: String, emitter: FintSseEmitter): FintSseEmitters =
+    override fun add(
+        orgId: String,
+        emitter: FintSseEmitter,
+    ): FintSseEmitters =
         emitters.compute(orgId) { _, emitters ->
             emitters?.also { it.add(emitter) } ?: FintSseEmitters().apply { add(emitter) }
         }!!
 
+    override fun getAll(orgId: String): FintSseEmitters? = emitters[orgId]
 }

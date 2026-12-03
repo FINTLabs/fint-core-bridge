@@ -21,18 +21,20 @@ class InMemoryEventStoreTest {
 
     private fun advance(duration: Duration) = now.addAndGet(duration.toNanos())
 
+    private fun event(corrId: String = "123") = Event<Any>().apply { this.corrId = corrId }
+
     @Nested
     inner class Add {
         @Test
         fun `add stores the event`() {
-            store.add("123", Event<Any>())
+            store.add(event())
 
             assertNotNull(store.get("123"))
         }
 
         @Test
         fun `event expires after the status TTL`() {
-            store.add("123", Event<Any>())
+            store.add(event())
 
             advance(EventTtl.STATUS.minus(Duration.ofSeconds(1)))
             assertNotNull(store.get("123"))
@@ -46,7 +48,7 @@ class InMemoryEventStoreTest {
     inner class Update {
         @Test
         fun `update returns true for a stored event`() {
-            store.add("123", Event<Any>())
+            store.add(event())
 
             assertTrue(store.update("123"))
         }
@@ -59,7 +61,7 @@ class InMemoryEventStoreTest {
 
         @Test
         fun `update returns false for an expired event`() {
-            store.add("123", Event<Any>())
+            store.add(event())
 
             advance(EventTtl.STATUS.plusSeconds(1))
 
@@ -68,7 +70,7 @@ class InMemoryEventStoreTest {
 
         @Test
         fun `updated event expires after the response TTL`() {
-            store.add("123", Event<Any>())
+            store.add(event())
             store.update("123")
 
             advance(EventTtl.RESPONSE.minusSeconds(1))
@@ -80,7 +82,7 @@ class InMemoryEventStoreTest {
 
         @Test
         fun `response TTL starts at the time of the update`() {
-            store.add("123", Event<Any>())
+            store.add(event())
             advance(Duration.ofMinutes(1))
 
             store.update("123")
@@ -97,7 +99,7 @@ class InMemoryEventStoreTest {
     inner class Remove {
         @Test
         fun `remove returns true for a stored event`() {
-            store.add("123", Event<Any>())
+            store.add(event())
             assertTrue(store.remove("123"))
         }
 
@@ -108,7 +110,7 @@ class InMemoryEventStoreTest {
 
         @Test
         fun `remove returns false for an expired event`() {
-            store.add("123", Event<Any>())
+            store.add(event())
 
             advance(EventTtl.STATUS.plusSeconds(1))
 

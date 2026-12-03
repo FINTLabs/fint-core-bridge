@@ -3,6 +3,8 @@ package no.novari.fint.core.bridge.event
 import no.fint.event.model.Event
 import no.novari.fint.core.bridge.config.BridgeProperties
 import no.novari.fint.core.bridge.config.EventProperties
+import no.novari.fint.core.bridge.sse.SseService
+import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.boot.context.event.ApplicationReadyEvent
 import org.springframework.context.event.EventListener
 import org.springframework.scheduling.TaskScheduler
@@ -12,8 +14,10 @@ import java.time.Instant
 @Component
 class EventScheduler(
     private val eventProperties: EventProperties,
-    private val taskScheduler: TaskScheduler,
-    private val properties: BridgeProperties
+    @Qualifier("taskScheduler") private val taskScheduler: TaskScheduler,
+    private val properties: BridgeProperties,
+    private val eventStore: EventStore,
+    private val sseService: SseService,
 ) {
     /**
      * Schedules the GET_ALL events in the same way as a Core 1 consumer.
@@ -28,22 +32,26 @@ class EventScheduler(
             component.resources
                 .sortedBy { it.ref.resourceName }
                 .forEachIndexed { index, resource ->
-                    val start = now
-                        .plus(eventProperties.interval)
-                        .plus(eventProperties.gap.multipliedBy(index.toLong()))
+                    val start =
+                        now
+                            .plus(eventProperties.interval)
+                            .plus(eventProperties.gap.multipliedBy(index.toLong()))
                     taskScheduler.scheduleAtFixedRate(
                         { sendGetAll(component.name, resource.ref.resourceName) },
                         start,
-                        eventProperties.interval
+                        eventProperties.interval,
                     )
                 }
         }
     }
 
-    // Placeholder for an actual future class.. i think
-    private fun sendGetAll(component: String, resourceName: String) {
+    private fun sendGetAll(
+        component: String,
+        resourceName: String,
+    ) {
         val event = Event<Any>(properties.orgId, component, "GET_ALL_${resourceName.uppercase()}", "CACHE_SERVICE")
 
+        eventStore.add(event)
+        sseService.broadcast(event)
     }
-
 }
