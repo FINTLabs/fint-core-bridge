@@ -22,6 +22,7 @@ data class Component(
     val packageName: String,
 ) {
     val resources = FintModel.resourcesIn(domainName, packageName)
+    val name = "$domainName-$packageName"
 
     companion object {
         private val separatorDelimiter = Regex("[._ -]+")
