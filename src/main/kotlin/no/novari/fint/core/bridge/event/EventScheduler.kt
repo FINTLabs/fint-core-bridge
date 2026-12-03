@@ -3,7 +3,10 @@ package no.novari.fint.core.bridge.event
 import no.fint.event.model.Event
 import no.novari.fint.core.bridge.config.EventProperties
 import no.novari.fint.core.bridge.sse.SseStore
+import no.novari.fint.core.bridge.sse.SubscriptionKey
 import org.springframework.beans.factory.annotation.Qualifier
+import org.springframework.boot.context.event.ApplicationReadyEvent
+import org.springframework.context.event.EventListener
 import org.springframework.scheduling.TaskScheduler
 import org.springframework.stereotype.Component
 import java.time.Instant
@@ -12,7 +15,6 @@ import java.time.Instant
 class EventScheduler(
     private val eventProperties: EventProperties,
     @Qualifier("taskScheduler") private val taskScheduler: TaskScheduler,
-    private val eventStore: EventStore,
     private val sseStore: SseStore,
 ) {
     /**
@@ -21,19 +23,16 @@ class EventScheduler(
      * Each next resource starts one [EventProperties.gap] later.
      * Every resource then repeats each [EventProperties.interval].
      */
-    fun scheduleGetEvents(orgId: String) {
+    @EventListener(ApplicationReadyEvent::class)
+    fun scheduleGetEvents() {
         val now = Instant.now()
         eventProperties.components.forEach { component ->
             component.resources
                 .sortedBy { it.ref.resourceName }
                 .forEachIndexed { index, resource ->
-                    val start =
-                        now
-                            .plus(eventProperties.interval)
-                            .plus(eventProperties.gap.multipliedBy(index.toLong()))
                     taskScheduler.scheduleAtFixedRate(
-                        { sendGetAll(component.name, resource.ref.resourceName, orgId) },
-                        start,
+                        { sendGetAll(component.domainName, component.packageName, resource.ref.resourceName) },
+                        startTime(now, index),
                         eventProperties.interval,
                     )
                 }
@@ -41,12 +40,23 @@ class EventScheduler(
     }
 
     private fun sendGetAll(
-        component: String,
+        domainName: String,
+        packageName: String,
         resourceName: String,
-        orgId: String,
-    ) {
-        val event = Event<Any>(orgId, component, "GET_ALL_${resourceName.uppercase()}", "CACHE_SERVICE")
-        eventStore.add(event)
-        sseStore.getAll(orgId)?.broadcast(event)
+    ) = sseStore.getByComponent(domainName, packageName).forEach { (key, emitters) ->
+        emitters.broadcast(Event<Any>(key.orgId, key.toSource(), resourceName.toEventName(), "CACHE_SERVICE"))
     }
+
+    /** A GET_ALL event has to be fully uppercase and formatted this way. */
+    private fun String.toEventName() = "GET_ALL_${this.uppercase()}"
+
+    /** The source in the event is the name of the component. Its formatted this way to match Core 1 */
+    private fun SubscriptionKey.toSource() = "$domainName-$packageName"
+
+    private fun startTime(
+        now: Instant,
+        index: Int,
+    ) = now
+        .plus(eventProperties.interval)
+        .plus(eventProperties.gap.multipliedBy(index.toLong()))
 }
