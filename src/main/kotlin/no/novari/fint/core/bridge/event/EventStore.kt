@@ -9,9 +9,9 @@ interface EventStore {
         event: Event<Any>,
     )
 
-    fun update(corrId: String)
+    fun update(corrId: String): Boolean
 
-    fun remove(corrId: String)
+    fun remove(corrId: String): Boolean
 }
 
 /**
