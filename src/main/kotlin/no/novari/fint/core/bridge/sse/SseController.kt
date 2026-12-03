@@ -20,6 +20,8 @@ class SseController(
         @RequestHeader("x-allowed-asset-ids") allowedAssetIds: Array<String>,
         @RequestHeader("x-org-id") orgId: String,
         @RequestHeader("x-client") client: String,
+        @PathVariable domainName: String,
+        @PathVariable packageName: String,
         @PathVariable id: String,
     ): ResponseEntity<SseEmitter> {
         if (!allowedAssetIds.contains(orgId)) {
