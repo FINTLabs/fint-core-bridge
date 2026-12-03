@@ -6,7 +6,7 @@ import java.time.Duration
 
 
 /**
- * How often a GET_ALL event is sent to the SSE emitters.
+ * How often and which [components] the service sends GET_ALL events to its SSE emitters.
  * The [interval] is how often we start the sending of the GET_ALL events.
  * The [gap] is the gap between each resource's GET_ALL event.
  */
