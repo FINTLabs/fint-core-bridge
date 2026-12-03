@@ -48,4 +48,5 @@ class SseService(
             .name(action)
             .data(this)
             .reconnectTime(5000L)
+            .build()
 }
