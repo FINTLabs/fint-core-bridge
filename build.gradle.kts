@@ -32,6 +32,7 @@ dependencies {
     implementation("no.novari:fint-core-information-model:0.8.2")
     implementation("no.fint:fint-event-model:3.0.1")
 
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     "developmentOnly"("org.springframework.boot:spring-boot-devtools")
