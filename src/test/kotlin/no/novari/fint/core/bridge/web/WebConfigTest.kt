@@ -32,4 +32,12 @@ class WebConfigTest(
     fun `an unknown domain gives 404`() {
         mockMvc.get("/foo/vurdering/provider/ping").andExpect { status { isNotFound() } }
     }
+
+    @Test
+    fun `a trailing slash is accepted`() {
+        mockMvc.get("/administrasjon/personal/provider/ping/").andExpect {
+            status { isOk() }
+            content { string("pong") }
+        }
+    }
 }
