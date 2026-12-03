@@ -1,12 +1,9 @@
 package no.novari.fint.core.bridge.event
 
 import no.fint.event.model.Event
-import no.novari.fint.core.bridge.config.BridgeProperties
 import no.novari.fint.core.bridge.config.EventProperties
 import no.novari.fint.core.bridge.sse.SseService
 import org.springframework.beans.factory.annotation.Qualifier
-import org.springframework.boot.context.event.ApplicationReadyEvent
-import org.springframework.context.event.EventListener
 import org.springframework.scheduling.TaskScheduler
 import org.springframework.stereotype.Component
 import java.time.Instant
@@ -15,7 +12,6 @@ import java.time.Instant
 class EventScheduler(
     private val eventProperties: EventProperties,
     @Qualifier("taskScheduler") private val taskScheduler: TaskScheduler,
-    private val properties: BridgeProperties,
     private val eventStore: EventStore,
     private val sseService: SseService,
 ) {
@@ -25,8 +21,7 @@ class EventScheduler(
      * Each next resource starts one [EventProperties.gap] later.
      * Every resource then repeats each [EventProperties.interval].
      */
-    @EventListener(ApplicationReadyEvent::class)
-    fun scheduleJobs() {
+    fun scheduleGetEvents(orgId: String) {
         val now = Instant.now()
         eventProperties.components.forEach { component ->
             component.resources
@@ -37,7 +32,7 @@ class EventScheduler(
                             .plus(eventProperties.interval)
                             .plus(eventProperties.gap.multipliedBy(index.toLong()))
                     taskScheduler.scheduleAtFixedRate(
-                        { sendGetAll(component.name, resource.ref.resourceName) },
+                        { sendGetAll(component.name, resource.ref.resourceName, orgId) },
                         start,
                         eventProperties.interval,
                     )
@@ -48,8 +43,9 @@ class EventScheduler(
     private fun sendGetAll(
         component: String,
         resourceName: String,
+        orgId: String,
     ) {
-        val event = Event<Any>(properties.orgId, component, "GET_ALL_${resourceName.uppercase()}", "CACHE_SERVICE")
+        val event = Event<Any>(orgId, component, "GET_ALL_${resourceName.uppercase()}", "CACHE_SERVICE")
 
         eventStore.add(event)
         sseService.broadcast(event)
