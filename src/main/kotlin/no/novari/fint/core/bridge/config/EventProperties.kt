@@ -4,7 +4,6 @@ import no.novari.fint.core.model.FintModel
 import org.springframework.boot.context.properties.ConfigurationProperties
 import java.time.Duration
 
-
 /**
  * How often and which [components] the service sends GET_ALL events to its SSE emitters.
  * The [interval] is how often we start the sending of the GET_ALL events.
@@ -14,7 +13,7 @@ import java.time.Duration
 data class EventProperties(
     val components: List<Component> = listOf(),
     val interval: Duration = Duration.ofMinutes(15),
-    val gap: Duration = Duration.ofSeconds(100)
+    val gap: Duration = Duration.ofSeconds(100),
 )
 
 data class Component(
