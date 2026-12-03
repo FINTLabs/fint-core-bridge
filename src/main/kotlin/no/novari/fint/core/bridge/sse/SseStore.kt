@@ -11,7 +11,10 @@ interface SseStore {
         emitter: FintSseEmitter,
     ): FintSseEmitters
 
-    fun getAll(key: SubscriptionKey): FintSseEmitters?
+    fun getByComponent(
+        domainName: String,
+        packageName: String,
+    ): Map<SubscriptionKey, FintSseEmitters>
 }
 
 @ConsistentCopyVisibility

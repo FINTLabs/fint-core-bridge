@@ -25,5 +25,8 @@ class InMemorySseStore : SseStore {
             emitters?.also { it.add(emitter) } ?: FintSseEmitters().apply { add(emitter) }
         }!!
 
-    override fun getAll(key: SubscriptionKey): FintSseEmitters? = emitters[key]
+    override fun getByComponent(
+        domainName: String,
+        packageName: String,
+    ): Map<SubscriptionKey, FintSseEmitters> = emitters.filterKeys { domainName == it.domainName && packageName == it.packageName }
 }
