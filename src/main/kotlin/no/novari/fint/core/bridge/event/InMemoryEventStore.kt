@@ -31,9 +31,13 @@ class InMemoryEventStore(
         event: Event<Any>,
     ) = cache.put(corrId, event)
 
-    override fun update(corrId: String) = expiration.setExpiresAfter(corrId, EventTtl.RESPONSE)
+    override fun update(corrId: String): Boolean {
+        val found = cache.getIfPresent(corrId) != null
+        if (found) expiration.setExpiresAfter(corrId, EventTtl.RESPONSE)
+        return found
+    }
 
-    override fun remove(corrId: String) = cache.invalidate(corrId)
+    override fun remove(corrId: String) = cache.asMap().remove(corrId) != null
 
     fun get(corrId: String): Event<*>? = cache.getIfPresent(corrId)
 }
