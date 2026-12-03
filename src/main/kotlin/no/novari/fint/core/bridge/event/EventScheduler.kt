@@ -1,7 +1,8 @@
 package no.novari.fint.core.bridge.event
 
+import no.fint.event.model.Event
+import no.novari.fint.core.bridge.config.BridgeProperties
 import no.novari.fint.core.bridge.config.EventProperties
-import no.novari.fint.core.model.FintServedResource
 import org.springframework.boot.context.event.ApplicationReadyEvent
 import org.springframework.context.event.EventListener
 import org.springframework.scheduling.TaskScheduler
@@ -12,6 +13,7 @@ import java.time.Instant
 class EventScheduler(
     private val eventProperties: EventProperties,
     private val taskScheduler: TaskScheduler,
+    private val properties: BridgeProperties
 ) {
     /**
      * Schedules the GET_ALL events in the same way as a Core 1 consumer.
@@ -29,13 +31,19 @@ class EventScheduler(
                     val start = now
                         .plus(eventProperties.interval)
                         .plus(eventProperties.gap.multipliedBy(index.toLong()))
-                    taskScheduler.scheduleAtFixedRate({ sendGetAll(resource) }, start, eventProperties.interval)
+                    taskScheduler.scheduleAtFixedRate(
+                        { sendGetAll(component.name, resource.ref.resourceName) },
+                        start,
+                        eventProperties.interval
+                    )
                 }
         }
     }
 
-    private fun sendGetAll(resource: FintServedResource) {
-        // placeholder for the actual get all logic, should exist in another class
+    // Placeholder for an actual future class.. i think
+    private fun sendGetAll(component: String, resourceName: String) {
+        val event = Event<Any>(properties.orgId, component, "GET_ALL_${resourceName.uppercase()}", "CACHE_SERVICE")
+
     }
 
 }
