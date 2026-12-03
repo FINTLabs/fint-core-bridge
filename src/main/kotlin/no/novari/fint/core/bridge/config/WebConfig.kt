@@ -1,0 +1,25 @@
+package no.novari.fint.core.bridge.config
+
+import no.novari.fint.core.bridge.config.WebConfig.Companion.PROVIDER_PATH
+import org.springframework.context.annotation.Configuration
+import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.method.HandlerTypePredicate
+import org.springframework.web.servlet.config.annotation.PathMatchConfigurer
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
+import org.springframework.web.util.pattern.PathPatternParser
+
+@Configuration
+class WebConfig : WebMvcConfigurer {
+    /**
+     * Makes the path non-case sensitive along with adding a base-url of [PROVIDER_PATH] to all classes annotated with [RestController]
+     */
+    override fun configurePathMatch(configurer: PathMatchConfigurer) {
+        configurer
+            .setPatternParser(PathPatternParser().apply { isCaseSensitive = false })
+            .addPathPrefix(PROVIDER_PATH, HandlerTypePredicate.forAnnotation(RestController::class.java))
+    }
+
+    companion object {
+        private const val PROVIDER_PATH = "/{domainName}/{packageName}/provider"
+    }
+}
