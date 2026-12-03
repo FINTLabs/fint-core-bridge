@@ -41,12 +41,11 @@ class SseService(
         }
     }
 
-    private fun Event<*>.toSseEmitterEvent() {
+    private fun Event<*>.toSseEmitterEvent() =
         SseEmitter
             .event()
             .id(corrId)
             .name(action)
             .data(this)
             .reconnectTime(5000L)
-    }
 }
