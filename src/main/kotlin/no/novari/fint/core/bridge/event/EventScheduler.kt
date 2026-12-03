@@ -16,6 +16,7 @@ class EventScheduler(
     private val eventProperties: EventProperties,
     @Qualifier("taskScheduler") private val taskScheduler: TaskScheduler,
     private val sseStore: SseStore,
+    private val eventStore: EventStore,
 ) {
     /**
      * Schedules the GET_ALL events in the same way as a Core 1 consumer.
@@ -44,7 +45,9 @@ class EventScheduler(
         packageName: String,
         resourceName: String,
     ) = sseStore.getByComponent(domainName, packageName).forEach { (key, emitters) ->
-        emitters.broadcast(Event<Any>(key.orgId, key.toSource(), resourceName.toEventName(), "CACHE_SERVICE"))
+        val event = Event<Any>(key.orgId, key.toSource(), resourceName.toEventName(), "CACHE_SERVICE")
+        eventStore.add(event)
+        emitters.broadcast(event)
     }
 
     /** A GET_ALL event has to be fully uppercase and formatted this way. */
