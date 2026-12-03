@@ -13,7 +13,7 @@ class FintSseEmitters {
 
     fun add(emitter: FintSseEmitter) {
         emitters.addFirst(emitter)
-        while (emitters.size > maxSize) emitters.pollLast()
+        while (emitters.size > maxSize) emitters.pollLast()?.complete()
     }
 
     fun get(id: String): FintSseEmitter? = emitters.find { it.id == id }
