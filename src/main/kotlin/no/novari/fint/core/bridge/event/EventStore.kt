@@ -4,9 +4,7 @@ import no.fint.event.model.Event
 import java.time.Duration
 
 interface EventStore {
-    fun add(
-        event: Event<Any>,
-    )
+    fun add(event: Event<Any>)
 
     fun update(corrId: String): Boolean
 
