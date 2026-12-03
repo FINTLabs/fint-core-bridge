@@ -31,6 +31,6 @@ class SseController(
                 .build()
         }
 
-        return ResponseEntity.ok(sseService.subscribe(id, orgId, client))
+        return ResponseEntity.ok(sseService.subscribe(SubscriptionKey.of(domainName, packageName, orgId), id, client))
     }
 }

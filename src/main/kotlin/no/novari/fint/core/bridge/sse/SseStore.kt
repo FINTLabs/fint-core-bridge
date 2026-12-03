@@ -2,16 +2,16 @@ package no.novari.fint.core.bridge.sse
 
 interface SseStore {
     fun get(
-        orgId: String,
+        key: SubscriptionKey,
         id: String,
     ): FintSseEmitter?
 
     fun add(
-        orgId: String,
+        key: SubscriptionKey,
         emitter: FintSseEmitter,
     ): FintSseEmitters
 
-    fun getAll(orgId: String): FintSseEmitters?
+    fun getAll(key: SubscriptionKey): FintSseEmitters?
 }
 
 @ConsistentCopyVisibility
