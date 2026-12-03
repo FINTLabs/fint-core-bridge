@@ -2,8 +2,10 @@ package no.novari.fint.core.bridge.config
 
 import no.novari.fint.core.bridge.config.WebConfig.Companion.PROVIDER_PATH
 import no.novari.fint.core.bridge.web.ComponentInterceptor
+import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.filter.UrlHandlerFilter
 import org.springframework.web.method.HandlerTypePredicate
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry
 import org.springframework.web.servlet.config.annotation.PathMatchConfigurer
@@ -15,7 +17,7 @@ class WebConfig(
     private val componentInterceptor: ComponentInterceptor,
 ) : WebMvcConfigurer {
     /**
-     * Makes the path non-case sensitive along with adding a base-url of [PROVIDER_PATH] to all classes annotated with [RestController]
+     * Makes the path non-case sensitive along with adding a base-url of [PROVIDER_PATH] to all classes annotated with [RestController].
      */
     override fun configurePathMatch(configurer: PathMatchConfigurer) {
         configurer
@@ -26,6 +28,12 @@ class WebConfig(
     override fun addInterceptors(registry: InterceptorRegistry) {
         registry.addInterceptor(componentInterceptor)
     }
+
+    /**
+     * Allows trailing slash on all endpoints.
+     */
+    @Bean
+    fun trailingSlashFilter(): UrlHandlerFilter = UrlHandlerFilter.trailingSlashHandler("/**").wrapRequest().build()
 
     companion object {
         private const val PROVIDER_PATH = "/{domainName}/{packageName}/provider"
