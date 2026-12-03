@@ -23,7 +23,10 @@ repositories {
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.springframework.boot:spring-boot-starter")
+	implementation("org.springframework:spring-boot-starter-cache")
+
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
+	implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
 
 	implementation("no.fintlabs:fint-core-infra-models:3.4.3")
 	implementation("no.novari:fint-core-information-model:0.8.2")
