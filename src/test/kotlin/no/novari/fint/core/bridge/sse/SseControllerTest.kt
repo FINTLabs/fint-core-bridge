@@ -19,7 +19,8 @@ class SseControllerTest(
 
     @Test
     fun `subscribe the adapter with id, org and client`() {
-        given(sseService.subscribe("123", "test.no", "test")).willReturn(SseEmitter())
+        val dummyKey = SubscriptionKey.of("administrasjon", "personal", "test.no")
+        given(sseService.subscribe(dummyKey, "123", "test")).willReturn(SseEmitter())
 
         mockMvc
             .get("/administrasjon/personal/provider/sse/123") {
@@ -31,6 +32,6 @@ class SseControllerTest(
                 request { asyncStarted() }
             }
 
-        verify(sseService).subscribe("123", "test.no", "test")
+        verify(sseService).subscribe(dummyKey, "123", "test")
     }
 }
