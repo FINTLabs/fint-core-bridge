@@ -2,7 +2,7 @@ package no.novari.fint.core.bridge.sse
 
 import java.util.concurrent.ConcurrentLinkedDeque
 
-class FintSseEmitters {
+class FintSseEmitters : Iterable<FintSseEmitter> {
     val maxSize: Int = 5
     val emitters: ConcurrentLinkedDeque<FintSseEmitter> = ConcurrentLinkedDeque()
 
@@ -12,5 +12,8 @@ class FintSseEmitters {
     }
 
     fun remove(emitter: FintSseEmitter?) = emitters.remove(emitter)
+
     fun get(id: String): FintSseEmitter? = emitters.find { it.id == id }
+
+    override fun iterator(): Iterator<FintSseEmitter> = emitters.iterator()
 }
