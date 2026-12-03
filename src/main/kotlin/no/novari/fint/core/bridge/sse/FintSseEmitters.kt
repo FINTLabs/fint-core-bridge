@@ -8,12 +8,11 @@ import java.util.concurrent.ConcurrentLinkedDeque
 private val logger = LoggerFactory.getLogger(FintSseEmitters::class.java)
 
 class FintSseEmitters {
-    val maxSize: Int = 5
     val emitters: ConcurrentLinkedDeque<FintSseEmitter> = ConcurrentLinkedDeque()
 
     fun add(emitter: FintSseEmitter) {
         emitters.addFirst(emitter)
-        while (emitters.size > maxSize) emitters.pollLast()?.complete()
+        while (emitters.size > MAX_EMITTERS_SIZE) emitters.pollLast()?.complete()
     }
 
     fun get(id: String): FintSseEmitter? = emitters.find { it.id == id }
@@ -38,4 +37,9 @@ class FintSseEmitters {
             .name(action)
             .data(this)
             .reconnectTime(5000L)
+
+    /** The maximum size of emitters, matches Core 1. */
+    companion object {
+        const val MAX_EMITTERS_SIZE: Int = 5
+    }
 }
