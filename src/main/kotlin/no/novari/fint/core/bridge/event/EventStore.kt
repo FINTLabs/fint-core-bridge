@@ -5,7 +5,6 @@ import java.time.Duration
 
 interface EventStore {
     fun add(
-        corrId: String,
         event: Event<Any>,
     )
 
