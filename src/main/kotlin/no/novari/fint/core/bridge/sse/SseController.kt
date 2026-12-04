@@ -1,5 +1,6 @@
 package no.novari.fint.core.bridge.sse
 
+import no.novari.fint.core.bridge.web.HeaderConstants
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
@@ -18,8 +19,8 @@ class SseController(
     @GetMapping("/{id}", produces = [MediaType.TEXT_EVENT_STREAM_VALUE])
     fun subscribe(
         @RequestHeader("x-allowed-asset-ids") allowedAssetIds: Array<String>,
-        @RequestHeader("x-org-id") orgId: String,
-        @RequestHeader("x-client") client: String,
+        @RequestHeader(HeaderConstants.ORG_ID) orgId: String,
+        @RequestHeader(HeaderConstants.CLIENT) client: String,
         @PathVariable domainName: String,
         @PathVariable packageName: String,
         @PathVariable id: String,
