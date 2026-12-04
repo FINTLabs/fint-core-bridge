@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    uses: FINTLabs/fint-core-workflows/.github/workflows/java-build-and-test.yaml@main
+    with:
+      java-version: "25"
+      gradle-command: "./gradlew build"
