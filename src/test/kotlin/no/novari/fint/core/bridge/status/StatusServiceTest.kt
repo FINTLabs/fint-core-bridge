@@ -37,8 +37,6 @@ class StatusServiceTest {
 
     @Test
     fun `an accepted status returns false for an unknown event`() {
-        given(eventStore.update("unknown")).willReturn(false)
-
         val updated = statusService.updateStatus(event("unknown", Status.ADAPTER_ACCEPTED))
 
         assertFalse(updated)
@@ -59,7 +57,7 @@ class StatusServiceTest {
 
     @ParameterizedTest
     @EnumSource(Status::class, mode = EnumSource.Mode.EXCLUDE, names = ["ADAPTER_ACCEPTED"])
-    fun `any other status returns false for an unknown event`(status: Status) {
+    fun `any other status than adapter accepted returns false for an unknown event`(status: Status) {
         val removed = statusService.updateStatus(event("unknown", status))
 
         assertFalse(removed)
