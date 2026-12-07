@@ -1,17 +1,22 @@
 package no.novari.fint.core.bridge.resource
 
 import org.springframework.stereotype.Repository
+import java.util.concurrent.ConcurrentHashMap
 
 @Repository
 class InMemoryResourceStore : ResourceStore {
-    private val resources: MutableMap<ResourceKey, ResourceHash> = mutableMapOf()
+    private val hashesByResource = ConcurrentHashMap<String, Map<String, ResourceHash>>()
 
-    override fun add(
-        key: ResourceKey,
-        hash: ResourceHash,
-    ): Boolean = resources.put(key, hash) != null
+    override fun replace(
+        resourceName: String,
+        hashes: Map<String, ResourceHash>,
+    ): SyncResult {
+        val old = hashesByResource.put(resourceName, hashes).orEmpty()
 
-    override fun remove(key: ResourceKey): Boolean = resources.remove(key) != null
-
-    override fun get(key: ResourceKey): ResourceHash? = resources[key]
+        return SyncResult(
+            new = hashes.keys - old.keys,
+            changed = hashes.filter { (id, hash) -> id in old && old[id] != hash }.keys,
+            deleted = old.keys - hashes.keys,
+        )
+    }
 }
