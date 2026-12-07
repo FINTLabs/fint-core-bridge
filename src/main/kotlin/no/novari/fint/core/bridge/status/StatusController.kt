@@ -5,6 +5,8 @@ import no.novari.fint.core.bridge.web.HeaderConstants
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
+import org.springframework.http.converter.HttpMessageConversionException
+import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestHeader
@@ -38,4 +40,8 @@ class StatusController(
         this.orgId = orgId
         this.client = if (source.isNullOrBlank()) client else "$client $source"
     }
+
+    /** Happens when the event is not as we expected, same as Core 1 */
+    @ExceptionHandler(HttpMessageConversionException::class)
+    fun handleInvalidEvent(): ResponseEntity<String> = ResponseEntity.badRequest().body("Invalid Event object from adapter")
 }
