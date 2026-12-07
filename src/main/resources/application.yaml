@@ -1,4 +1,8 @@
 spring:
+  jackson:
+    deserialization:
+      fail-on-null-for-primitives: false
+      fail-on-trailing-tokens: false
   threads:
     virtual:
       enabled: true
