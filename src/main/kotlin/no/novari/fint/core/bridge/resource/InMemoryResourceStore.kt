@@ -15,6 +15,7 @@ class InMemoryResourceStore : ResourceStore {
         val old = hashesByResource.put(key, hashes).orEmpty()
 
         return SyncResult(
+            fullSync = old.isEmpty(),
             new = hashes.keys - old.keys,
             changed = hashes.filter { (id, hash) -> id in old && old[id] != hash }.keys,
             deleted = old.keys - hashes.keys,

@@ -10,6 +10,7 @@ interface ResourceStore {
 }
 
 data class SyncResult(
+    val fullSync: Boolean,
     val new: Set<String>,
     val changed: Set<String>,
     val deleted: Set<String>,
