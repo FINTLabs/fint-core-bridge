@@ -6,6 +6,7 @@ import no.novari.fint.core.bridge.event.EventStore
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
 import org.mockito.BDDMockito.given
@@ -73,5 +74,10 @@ class StatusServiceTest {
 
         assertTrue(removed)
         verify(eventStore, never()).update("123")
+    }
+
+    @Test
+    fun `a status without a corrId throws`() {
+        assertThrows<NullPointerException> { statusService.updateStatus(Event<Any>()) }
     }
 }
