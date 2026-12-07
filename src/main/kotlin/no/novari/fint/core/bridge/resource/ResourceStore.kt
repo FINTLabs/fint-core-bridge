@@ -1,8 +1,10 @@
 package no.novari.fint.core.bridge.resource
 
+import no.novari.fint.core.model.FintResourceRef
+
 interface ResourceStore {
     fun replace(
-        resourceName: String,
+        key: FintResourceRef,
         hashes: Map<String, ResourceHash>,
     ): SyncResult
 }
