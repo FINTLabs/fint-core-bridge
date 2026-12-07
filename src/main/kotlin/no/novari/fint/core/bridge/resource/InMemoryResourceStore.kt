@@ -21,4 +21,8 @@ class InMemoryResourceStore : ResourceStore {
             deleted = old.keys - hashes.keys,
         )
     }
+
+    override fun remove(key: FintResourceRef) {
+        hashesByResource.remove(key)
+    }
 }

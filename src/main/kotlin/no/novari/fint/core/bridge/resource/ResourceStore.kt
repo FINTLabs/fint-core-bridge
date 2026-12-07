@@ -7,6 +7,8 @@ interface ResourceStore {
         key: FintResourceRef,
         hashes: Map<String, ResourceHash>,
     ): SyncResult
+
+    fun remove(key: FintResourceRef)
 }
 
 data class SyncResult(
