@@ -25,10 +25,11 @@ class StatusControllerTest(
     /** Posts a valid status. The [change] block changes the request for one test. */
     private fun postStatus(
         orgId: String? = "test.no",
+        client: String? = "test",
         change: MockHttpServletRequestDsl.() -> Unit = {},
     ) = mockMvc.post("/administrasjon/personal/provider/status") {
         orgId?.let { header("x-org-id", it) }
-        header("x-client", "test")
+        client?.let { header("x-client", it) }
         contentType = MediaType.APPLICATION_JSON
         content = """{"corrId": "123", "status": "ADAPTER_ACCEPTED"}"""
         change()
@@ -93,5 +94,19 @@ class StatusControllerTest(
             status { isBadRequest() }
             content { string("Invalid Event object from adapter") }
         }
+    }
+
+    @Test
+    fun `a request without the org header returns 400`() {
+        postStatus(orgId = null).andExpect { status { isBadRequest() } }
+
+        verifyNoInteractions(statusService)
+    }
+
+    @Test
+    fun `a request without the client header returns 400`() {
+        postStatus(client = null).andExpect { status { isBadRequest() } }
+
+        verifyNoInteractions(statusService)
     }
 }
