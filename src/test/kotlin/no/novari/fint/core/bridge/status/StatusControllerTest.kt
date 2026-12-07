@@ -3,6 +3,7 @@ package no.novari.fint.core.bridge.status
 import no.fint.event.model.Event
 import no.fint.event.model.Status
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.mockito.BDDMockito.given
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
@@ -21,15 +22,17 @@ class StatusControllerTest(
     @MockitoBean
     private lateinit var statusService: StatusService
 
-    /** Posts a valid status. the [change] block changes the request for one test. */
-    private fun postStatus(change: MockHttpServletRequestDsl.() -> Unit = {}) =
-        mockMvc.post("/administrasjon/personal/provider/status") {
-            header("x-org-id", "test.no")
-            header("x-client", "test")
-            contentType = MediaType.APPLICATION_JSON
-            content = """{"corrId": "123", "status": "ADAPTER_ACCEPTED"}"""
-            change()
-        }
+    /** Posts a valid status. The [change] block changes the request for one test. */
+    private fun postStatus(
+        orgId: String? = "test.no",
+        change: MockHttpServletRequestDsl.() -> Unit = {},
+    ) = mockMvc.post("/administrasjon/personal/provider/status") {
+        orgId?.let { header("x-org-id", it) }
+        header("x-client", "test")
+        contentType = MediaType.APPLICATION_JSON
+        content = """{"corrId": "123", "status": "ADAPTER_ACCEPTED"}"""
+        change()
+    }
 
     private fun event(client: String = "test") =
         Event<Any>().apply {
@@ -82,5 +85,13 @@ class StatusControllerTest(
         }
 
         verify(statusService).updateStatus(event())
+    }
+
+    @Test
+    fun `a badly formatted event returns 400 with error message in body`() {
+        postStatus { content = """{"corrId": "123", "status": "NOPE"}""" }.andExpect {
+            status { isBadRequest() }
+            content { string("Invalid Event object from adapter") }
+        }
     }
 }
