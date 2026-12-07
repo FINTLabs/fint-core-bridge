@@ -1,11 +1,14 @@
 package no.novari.fint.core.bridge.resource
 
 interface ResourceStore {
-    fun add(): Boolean
+    fun add(
+        id: String,
+        hash: ResourceHash,
+    ): Boolean
 
-    fun remove(): Boolean
+    fun remove(id: String): Boolean
 
-    fun get(): ResourceHash
+    fun get(id: String): ResourceHash?
 }
 
 /** The first 8 bytes of an SHA-256 hashed resource */
