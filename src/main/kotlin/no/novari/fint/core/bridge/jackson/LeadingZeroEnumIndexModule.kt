@@ -7,7 +7,7 @@ import tools.jackson.databind.module.SimpleModule
 
 /**
  * Reads an enum index with a leading zero, such as "03".
- * Core 1 accepts that value, and Jackson 3 rejects it.
+ * Core 1 accepts that value, and Jackson 3 rejects it without this module.
  */
 @Component
 class LeadingZeroEnumIndexModule : SimpleModule() {
