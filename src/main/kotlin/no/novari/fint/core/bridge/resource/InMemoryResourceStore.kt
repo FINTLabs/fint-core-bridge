@@ -4,14 +4,14 @@ import org.springframework.stereotype.Repository
 
 @Repository
 class InMemoryResourceStore : ResourceStore {
-    private val resources: MutableMap<String, ResourceHash> = mutableMapOf()
+    private val resources: MutableMap<ResourceKey, ResourceHash> = mutableMapOf()
 
     override fun add(
-        id: String,
+        key: ResourceKey,
         hash: ResourceHash,
-    ): Boolean = resources.put(id, hash) != null
+    ): Boolean = resources.put(key, hash) != null
 
-    override fun remove(id: String): Boolean = resources.remove(id) != null
+    override fun remove(key: ResourceKey): Boolean = resources.remove(key) != null
 
-    override fun get(id: String): ResourceHash? = resources[id]
+    override fun get(key: ResourceKey): ResourceHash? = resources[key]
 }
