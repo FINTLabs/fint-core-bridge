@@ -2,6 +2,10 @@ package no.novari.fint.core.bridge.resource
 
 import no.novari.fint.core.model.FintResourceMetadata
 
+/**
+ * Of all the Core 1 Administrasjon resources this is the only one that needs it's id specified.
+ * The rest can choose its required attribute -> systemId fallback function below.
+ */
 private val mainIdOverrides = mapOf("variabellonn" to "kildesystemId")
 
 /**
