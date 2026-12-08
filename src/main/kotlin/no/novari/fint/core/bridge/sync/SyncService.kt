@@ -14,11 +14,13 @@ import org.springframework.stereotype.Service
 class SyncService(
     private val resourceStore: ResourceStore,
     private val resourceHasher: ResourceHasher,
+    private val core2Sync: Core2Sync,
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)
 
     /** The [data] must hold all resources of the resource type, because a resource that is not there counts as deleted. */
     fun sync(
+        orgId: String,
         key: FintResourceRef,
         data: List<Any?>,
     ) {
@@ -35,6 +37,9 @@ class SyncService(
 
         try {
             // Send to Core 2 based on result
+            if (result.fullSync) {
+                core2Sync.fullsync(orgId, resources)
+            }
         } catch (e: Exception) {
             // The store has the new hashes, but Core 2 does not have the data. Start again with a full sync by deleting key.
             resourceStore.remove(key)
