@@ -18,7 +18,7 @@ import org.springframework.web.util.pattern.PathPatternParser
 class WebConfig(
     private val componentInterceptor: ComponentInterceptor,
 ) : WebMvcConfigurer {
-    @Value("fint.bridge.core.provider.url")
+    @Value("\${fint.bridge.core.provider.url}")
     private lateinit var baseUrl: String
 
     /**
