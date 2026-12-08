@@ -1,16 +1,14 @@
 package no.novari.fint.core.bridge.sync
 
-import no.fintlabs.adapter.models.sync.FullSyncPage
+import no.fintlabs.adapter.models.sync.SyncPage
 import no.fintlabs.adapter.models.sync.SyncPageEntry
 import no.fintlabs.adapter.models.sync.SyncPageMetadata
 import no.fintlabs.adapter.models.sync.SyncType
+import no.novari.fint.core.model.FintResourceRef
 import org.slf4j.LoggerFactory
-import org.springframework.http.HttpStatus
-import org.springframework.http.HttpStatusCode
 import org.springframework.stereotype.Service
 import org.springframework.web.client.RestClient
 import java.util.UUID
-import kotlin.math.ceil
 
 @Service
 class Core2Sync(
@@ -18,63 +16,79 @@ class Core2Sync(
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)
 
-    fun fullsync(
+    fun fullSync(
         orgId: String,
-        data: Map<String, Any>,
+        resourceRef: FintResourceRef,
+        resources: Map<String, Any>,
+    ) = send(SyncType.FULL, orgId, resourceRef, resources.toEntries())
+
+    fun deltasync(
+        orgId: String,
+        resourceRef: FintResourceRef,
+        resources: Map<String, Any>,
+    ) = send(SyncType.DELTA, orgId, resourceRef, resources.toEntries())
+
+    fun deletsync(
+        orgId: String,
+        resourceRef: FintResourceRef,
+        resources: Map<String, Any>,
+    ) = send(SyncType.DELETE, orgId, resourceRef, resources.toEntries())
+
+    private fun send(
+        syncType: SyncType,
+        orgId: String,
+        resourceRef: FintResourceRef,
+        entries: List<SyncPageEntry>,
     ) {
-        val id = UUID.randomUUID().toString()
-        val totalPages = ceil(data.size / PAGING_SIZE.toDouble()).toInt() // Rounded up
-        data.asSequence().chunked(PAGING_SIZE).forEachIndexed { index, chunk ->
-            val syncPageEntries = chunk.toSyncPageEntries()
-            val syncPage =
-                FullSyncPage
-                    .builder()
-                    .metadata(
-                        getSyncPageMetadata(orgId, id, chunk.size, totalPages, index, chunk.size),
-                    ).resources(syncPageEntries)
-                    .syncType(SyncType.FULL)
-                    .build()
-            val result =
+        syncPages(syncType, orgId, entries).forEach { page ->
+            val response =
                 restClient
-                    .post()
-                    .body(syncPage)
+                    .method(syncType.httpMethod)
+                    .uri(
+                        "/{domainName/{packageName}/{resourceName}",
+                        resourceRef.domainName,
+                        resourceRef.packageName,
+                        resourceRef.resourceName,
+                    ).body(page)
                     .retrieve()
                     .toBodilessEntity()
-            if (result.statusCode != HttpStatus.CREATED) {
-                throw Exception("Something went wrong. Statuscode ${result.statusCode} instead of ${HttpStatus.CREATED} was received.")
-            }
-            logger.debug("Page {} completed with status {} ", index, result.statusCode)
+            logger.debug("{} sync page {} returned {}", syncType, page.metadata, response.statusCode)
         }
     }
 
-    fun deltasync() {
-    }
-
-    fun deletsync() {
-    }
-
-    private fun List<Map.Entry<String, Any>>.toSyncPageEntries() = map { SyncPageEntry.of(it.key, it.value) }
-
-    private fun getSyncPageMetadata(
+    private fun syncPages(
+        syncType: SyncType,
         orgId: String,
-        corrId: String,
-        resourceAmount: Int,
-        totalPages: Int,
-        index: Int,
-        size: Int,
-    ): SyncPageMetadata? =
-        SyncPageMetadata
-            .builder()
-            .orgId(orgId)
-            .adapterId("fint-core-bridge")
-            .corrId(corrId)
-            .totalPages(totalPages.toLong())
-            .totalSize(resourceAmount.toLong())
-            .pageSize(size.toLong())
-            .page((index / PAGING_SIZE.toLong()) + 1)
-            .build()
+        entries: List<SyncPageEntry>,
+    ): List<SyncPage> {
+        val corrId = UUID.randomUUID().toString()
+        val chunks = entries.chunked(PAGING_SIZE)
+
+        return chunks.mapIndexed { index, chunk ->
+            val metadata =
+                SyncPageMetadata
+                    .builder()
+                    .adapterId(ADAPTER_ID)
+                    .corrId(corrId)
+                    .orgId(orgId)
+                    .totalSize(entries.size.toLong())
+                    .totalPages(chunks.size.toLong())
+                    .page(index + 1L)
+                    .pageSize(chunk.size.toLong())
+                    .build()
+            SyncPage
+                .builder()
+                .metadata(metadata)
+                .resources(chunk)
+                .syncType(syncType)
+                .build()
+        }
+    }
+
+    private fun Map<String, Any>.toEntries() = map { (id, resource) -> SyncPageEntry.of(id, resource) }
 
     companion object {
         const val PAGING_SIZE = 1000
+        private const val ADAPTER_ID = "fint-core-bridge"
     }
 }
