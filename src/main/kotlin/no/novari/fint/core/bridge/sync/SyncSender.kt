@@ -11,7 +11,7 @@ import org.springframework.web.client.RestClient
 import java.util.UUID
 
 @Service
-class Core2Sync(
+class SyncSender(
     private val restClient: RestClient,
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)

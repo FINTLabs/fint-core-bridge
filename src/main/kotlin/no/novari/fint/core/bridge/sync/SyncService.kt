@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service
 class SyncService(
     private val resourceStore: ResourceStore,
     private val resourceHasher: ResourceHasher,
-    private val core2Sync: Core2Sync,
+    private val syncSender: SyncSender,
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)
 
@@ -38,10 +38,10 @@ class SyncService(
         try {
             // Send to Core 2 based on result
             if (result.fullSync) {
-                core2Sync.fullSync(orgId, key, resources)
+                syncSender.fullSync(orgId, key, resources)
             } else {
-                core2Sync.deltaSync(orgId, key, resources.filterKeys { it in result.new || it in result.changed })
-                core2Sync.deleteSync(orgId, key, result.deleted)
+                syncSender.deltaSync(orgId, key, resources.filterKeys { it in result.new || it in result.changed })
+                syncSender.deleteSync(orgId, key, result.deleted)
             }
         } catch (e: Exception) {
             // The store has the new hashes, but Core 2 does not have the data. Start again with a full sync by deleting key.
