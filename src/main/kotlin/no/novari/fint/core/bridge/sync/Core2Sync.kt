@@ -45,7 +45,7 @@ class Core2Sync(
                 restClient
                     .method(syncType.httpMethod)
                     .uri(
-                        "/{domainName/{packageName}/{resourceName}",
+                        "/{domainName}/{packageName}/{resourceName}",
                         resourceRef.domainName,
                         resourceRef.packageName,
                         resourceRef.resourceName,
