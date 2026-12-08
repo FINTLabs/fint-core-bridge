@@ -22,17 +22,17 @@ class Core2Sync(
         resources: Map<String, Any>,
     ) = send(SyncType.FULL, orgId, resourceRef, resources.toEntries())
 
-    fun deltasync(
+    fun deltaSync(
         orgId: String,
         resourceRef: FintResourceRef,
         resources: Map<String, Any>,
     ) = send(SyncType.DELTA, orgId, resourceRef, resources.toEntries())
 
-    fun deletsync(
+    fun deleteSync(
         orgId: String,
         resourceRef: FintResourceRef,
-        resources: Map<String, Any>,
-    ) = send(SyncType.DELETE, orgId, resourceRef, resources.toEntries())
+        ids: Set<String>,
+    ) = send(SyncType.DELETE, orgId, resourceRef, ids.map { SyncPageEntry.of(it, null) })
 
     private fun send(
         syncType: SyncType,
