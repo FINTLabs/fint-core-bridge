@@ -38,7 +38,7 @@ class SyncService(
         try {
             // Send to Core 2 based on result
             if (result.fullSync) {
-                core2Sync.fullsync(orgId, resources)
+                core2Sync.fullSync(orgId, key, resources)
             }
         } catch (e: Exception) {
             // The store has the new hashes, but Core 2 does not have the data. Start again with a full sync by deleting key.
