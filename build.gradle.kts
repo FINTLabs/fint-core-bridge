@@ -29,7 +29,7 @@ dependencies {
     implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
 
     implementation("no.fintlabs:fint-core-infra-models:3.4.3")
-    implementation("no.novari:fint-core-information-model:0.8.2")
+    implementation("no.novari:fint-core-information-model:0.9.0")
     implementation("no.fint:fint-event-model:3.0.1")
 
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
