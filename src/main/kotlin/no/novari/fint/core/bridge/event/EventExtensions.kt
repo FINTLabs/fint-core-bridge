@@ -12,5 +12,8 @@ fun Event<*>.withCaller(
     this.client = if (source.isNullOrBlank()) client else "$client $source"
 }
 
+/** Tells if the action is a GET_ALL action, for example GET_ALL_ELEV */
+fun Event<*>.isGetAll(): Boolean = action?.startsWith("GET_ALL_") == true
+
 /** Gets the resource name from the action, for example GET_ALL_ELEV -> elev */
 fun Event<*>.resourceName(): String? = action.split("_").lastOrNull()?.lowercase()
