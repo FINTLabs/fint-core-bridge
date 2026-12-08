@@ -22,7 +22,7 @@ class SyncService(
         key: FintResourceRef,
         data: List<Any?>,
     ) {
-        val idField = FintModel.byPath(key.domainName, key.packageName, key.resourceName)?.mainIdField()
+        val idField = FintModel.byPath(key)?.mainIdField()
         if (idField == null) {
             // Give metric & alert? This is breaking if it's not working.
             logger.warn("No main id for {}, the data is ignored", key.path())
