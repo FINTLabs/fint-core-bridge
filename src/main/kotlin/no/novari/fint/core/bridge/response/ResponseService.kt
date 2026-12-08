@@ -47,5 +47,6 @@ class ResponseService(
             return
         }
         syncService.sync(event.orgId, FintResourceRef(domainName, packageName, resourceName), event.data.orEmpty())
+        logger.info("{} event is completed for {} organization", event.action, event.orgId)
     }
 }
