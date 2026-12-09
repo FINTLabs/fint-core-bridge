@@ -1,5 +1,6 @@
 package no.novari.fint.core.bridge.sync
 
+import no.novari.fint.core.model.FintResourceRef
 import java.time.Duration
 import java.time.Instant
 
@@ -9,24 +10,9 @@ interface SyncStore {
      * Returns true based on if the timestamp is new or greater than [SYNC_INTERVAL].
      */
     fun add(
-        key: SyncKey,
+        key: FintResourceRef,
         timestamp: Instant,
     ): Boolean
 }
 
-val SYNC_INTERVAL = Duration.ofDays(7)
-
-@ConsistentCopyVisibility
-data class SyncKey private constructor(
-    val domainName: String,
-    val packageName: String,
-    val resourceName: String,
-) {
-    companion object {
-        fun of(
-            domainName: String,
-            packageName: String,
-            resourceName: String,
-        ) = SyncKey(domainName.lowercase(), packageName.lowercase(), resourceName.lowercase())
-    }
-}
+val SYNC_INTERVAL: Duration = Duration.ofDays(7)

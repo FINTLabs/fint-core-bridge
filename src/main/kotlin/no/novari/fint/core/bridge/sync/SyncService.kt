@@ -8,6 +8,7 @@ import no.novari.fint.core.model.FintModel
 import no.novari.fint.core.model.FintResourceRef
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
+import java.time.Instant
 
 /** This class syncs all resources of one resource type. It finds what changed since the last sync of that type. */
 @Service
@@ -15,37 +16,41 @@ class SyncService(
     private val resourceStore: ResourceStore,
     private val resourceHasher: ResourceHasher,
     private val syncSender: SyncSender,
+    private val syncStore: SyncStore,
 ) {
     private val logger = LoggerFactory.getLogger(javaClass)
 
     /** The [data] must hold all resources of the resource type, because a resource that is not there counts as deleted. */
     fun sync(
         orgId: String,
-        key: FintResourceRef,
+        resourceRef: FintResourceRef,
         data: List<Any?>,
     ) {
-        val idField = FintModel.byPath(key)?.mainIdField()
+        val idField = FintModel.byPath(resourceRef)?.mainIdField()
         if (idField == null) {
             // Give metric & alert? This is breaking if it's not working.
-            logger.warn("No main id for {}, the data is ignored", key.path())
+            logger.warn("No main id for {}, the data is ignored", resourceRef.path())
             return
         }
 
-        val resources = resourcesById(key, data, idField)
+        val resources = resourcesById(resourceRef, data, idField)
         val hashes = resources.mapValues { (_, resource) -> ResourceHash(resourceHasher.hash(resource)) }
-        val result = resourceStore.replace(key, hashes)
+        val result = resourceStore.replace(resourceRef, hashes)
 
         try {
-            // Send to Core 2 based on result
-            if (result.fullSync) {
-                syncSender.fullSync(orgId, key, resources)
+            if (syncStore.add(resourceRef, Instant.now())) {
+                syncSender.fullSync(orgId, resourceRef, resources)
             } else {
-                syncSender.deltaSync(orgId, key, resources.filterKeys { it in result.new || it in result.changed })
-                syncSender.deleteSync(orgId, key, result.deleted)
+                syncSender.deltaSync(
+                    orgId,
+                    resourceRef,
+                    resources.filterKeys { it in result.new || it in result.changed },
+                )
+                syncSender.deleteSync(orgId, resourceRef, result.deleted)
             }
         } catch (e: Exception) {
             // The store has the new hashes, but Core 2 does not have the data. Start again with a full sync by deleting key.
-            resourceStore.remove(key)
+            resourceStore.remove(resourceRef)
             throw e
         }
     }
