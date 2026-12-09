@@ -3,11 +3,11 @@ package no.novari.fint.core.bridge.status
 import no.fint.event.model.Event
 import no.fint.event.model.Status
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertThrows
 import org.mockito.BDDMockito.given
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.web.OAuth2ResourceServerWebSecurityAutoConfiguration
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.http.MediaType
 import org.springframework.test.context.bean.override.mockito.MockitoBean
@@ -15,7 +15,10 @@ import org.springframework.test.web.servlet.MockHttpServletRequestDsl
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.post
 
-@WebMvcTest(StatusController::class)
+@WebMvcTest(
+    StatusController::class,
+    excludeAutoConfiguration = [OAuth2ResourceServerWebSecurityAutoConfiguration::class],
+)
 class StatusControllerTest(
     @Autowired private val mockMvc: MockMvc,
 ) {
