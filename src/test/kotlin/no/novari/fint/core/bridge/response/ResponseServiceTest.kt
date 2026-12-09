@@ -24,6 +24,7 @@ class ResponseServiceTest {
     private val responseService = ResponseService(eventStore, syncService)
 
     private val resources = listOf(mapOf("ansattnummer" to mapOf("identifikatorverdi" to "1")))
+    private val resourceRef = FintResourceRef.of("administrasjon", "personal", "personalressurs")
 
     private fun event(
         action: String? = "GET_ALL_PERSONALRESSURS",
@@ -77,7 +78,7 @@ class ResponseServiceTest {
 
             handle(event())
 
-            verify(syncService).sync("test.no", FintResourceRef("administrasjon", "personal", "personalressurs"), resources)
+            verify(syncService).sync("test.no", resourceRef, resources)
         }
 
         @Test
@@ -86,7 +87,16 @@ class ResponseServiceTest {
 
             handle(event(data = null))
 
-            verify(syncService).sync("test.no", FintResourceRef("administrasjon", "personal", "personalressurs"), emptyList())
+            verify(syncService).sync("test.no", resourceRef, emptyList())
+        }
+
+        @Test
+        fun `a domain and a package in upper case start a sync for the same resource type`() {
+            given(eventStore.remove("123")).willReturn(true)
+
+            responseService.handleResponse("ADMINISTRASJON", "Personal", event())
+
+            verify(syncService).sync("test.no", resourceRef, resources)
         }
     }
 
