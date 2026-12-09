@@ -1,6 +1,7 @@
 package no.novari.fint.core.bridge.status
 
 import no.fint.event.model.Event
+import no.novari.fint.core.bridge.event.withCaller
 import no.novari.fint.core.bridge.web.HeaderConstants
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
@@ -22,7 +23,7 @@ class StatusController(
     fun status(
         @RequestHeader(HeaderConstants.ORG_ID) orgId: String,
         @RequestHeader(HeaderConstants.CLIENT) client: String,
-        @RequestHeader(name = "x-source", required = false) source: String?,
+        @RequestHeader(name = HeaderConstants.SOURCE, required = false) source: String?,
         @RequestBody event: Event<*>,
     ): ResponseEntity<Any> =
         if (statusService.updateStatus(event.withCaller(orgId, client, source))) {
@@ -30,16 +31,6 @@ class StatusController(
         } else {
             ResponseEntity.status(HttpStatus.GONE).body("Unknown Event object from adapter")
         }
-
-    /** Sets the org and client of the event from the request headers, as Core 1 does. */
-    fun Event<*>.withCaller(
-        orgId: String,
-        client: String,
-        source: String?,
-    ) = apply {
-        this.orgId = orgId
-        this.client = if (source.isNullOrBlank()) client else "$client $source"
-    }
 
     /** Happens when the event is not as we expected, same as Core 1 */
     @ExceptionHandler(HttpMessageConversionException::class)
