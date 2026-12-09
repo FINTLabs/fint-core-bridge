@@ -1,5 +1,6 @@
 package no.novari.fint.core.bridge.sse
 
+import no.novari.fint.core.bridge.sync.RegisterService
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
@@ -7,7 +8,8 @@ import kotlin.test.assertEquals
 
 class SseServiceTest {
     private val sseStore = mock(SseStore::class.java)
-    private val sseService = SseService(sseStore)
+    private val registerService = mock(RegisterService::class.java)
+    private val sseService = SseService(sseStore, registerService)
 
     @Test
     fun `subscribing creates a new FintSseEmitter and stores it in SseStore`() {
