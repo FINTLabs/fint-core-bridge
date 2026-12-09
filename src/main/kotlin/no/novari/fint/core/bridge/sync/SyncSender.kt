@@ -44,12 +44,8 @@ class SyncSender(
             val response =
                 restClient
                     .method(syncType.httpMethod)
-                    .uri(
-                        "/{domainName}/{packageName}/{resourceName}",
-                        resourceRef.domainName,
-                        resourceRef.packageName,
-                        resourceRef.resourceName,
-                    ).body(page)
+                    .uri("/${resourceRef.domainName}/${resourceRef.packageName}/${resourceRef.resourceName}")
+                    .body(page)
                     .retrieve()
                     .toBodilessEntity()
             logger.debug("{} sync page {} returned {}", syncType, page.metadata, response.statusCode)
