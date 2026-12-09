@@ -44,6 +44,8 @@ class SecurityConfiguration(
                     .permitAll()
                     .requestMatchers("$PROVIDER_PATH/**")
                     .access(adapterOfBridge())
+                    .requestMatchers(*PERMITTED_ENDPOINTS)
+                    .permitAll()
                     .anyRequest()
                     .denyAll()
             }.oauth2ResourceServer { oauth2 -> oauth2.jwt { it.jwtAuthenticationConverter(::corePrincipal) } }
@@ -126,4 +128,8 @@ class SecurityConfiguration(
      * afk.no.bfk.no is a sub-org of bfk.no, so it does not end with the org.
      */
     private fun String.isOrgOrSubOrgOf(org: String) = this == org || endsWith(".$org")
+
+    companion object {
+        val PERMITTED_ENDPOINTS = arrayOf("/actuator/**")
+    }
 }
