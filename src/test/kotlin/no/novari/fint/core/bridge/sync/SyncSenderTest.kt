@@ -32,7 +32,7 @@ class SyncSenderTest {
     private val syncSender = SyncSender(builder.build())
     private val jsonMapper = JsonMapper.builder().build()
 
-    private val key = FintResourceRef("administrasjon", "personal", "personalressurs")
+    private val key = FintResourceRef.of("administrasjon", "personal", "personalressurs")
     private val requests = mutableListOf<MockClientHttpRequest>()
 
     /** Makes the server answer 200 to each request. Without this call, a request fails the test. */
