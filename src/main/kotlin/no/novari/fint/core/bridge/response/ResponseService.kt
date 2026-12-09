@@ -46,7 +46,7 @@ class ResponseService(
             logger.warn("The action {} has no resource name, the response is ignored", event.action)
             return
         }
-        syncService.sync(event.orgId, FintResourceRef(domainName, packageName, resourceName), event.data.orEmpty())
+        syncService.sync(event.orgId, FintResourceRef.of(domainName, packageName, resourceName), event.data.orEmpty())
         logger.info("{} event is completed for {} organization", event.action, event.orgId)
     }
 }
