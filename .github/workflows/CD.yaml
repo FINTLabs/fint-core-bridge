@@ -1,0 +1,17 @@
+name: CD
+
+on:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  cd:
+    uses: FINTLabs/fint-core-workflows/.github/workflows/branch-deploy.yaml@v1
+    permissions:
+      contents: read
+      packages: write
+    secrets: inherit

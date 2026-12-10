@@ -1,0 +1,21 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: fint-core-bridge-ingress
+  namespace: REPLACE-DASHED
+  labels:
+    app.kubernetes.io/name: fint-core-bridge
+    app.kubernetes.io/component: provider
+    app.kubernetes.io/part-of: fint-core
+    fintlabs.no/team: core
+    fintlabs.no/org-id: REPLACE
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: 'Host(`REPLACE`) && HeadersRegexp(`x-org-id`, `REPLACE`) && PathPrefix(`/{domain:[a-z]+}/{package:[a-z]+}/provider`)'
+      services:
+        - name: fint-core-bridge
+          namespace: REPLACE-DASHED
+          port: 8080
