@@ -13,3 +13,197 @@ management:
         include:
           - health
           - prometheus
+
+fint:
+  bridge:
+    adapter:
+      id: https://novari.no/bridge
+      registration-id: fint-core-bridge
+      heartbeat-interval-in-minutes: 2
+      capabilities:
+        personalressurs:
+          domain-name: administrasjon
+          package-name: personal
+          resource-name: personalressurs
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        aktivitet:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: aktivitet
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        anlegg:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: anlegg
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        ansvar:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: ansvar
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        arbeidsforholdstype:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: arbeidsforholdstype
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        art:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: art
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        diverse:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: diverse
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        formal:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: formal
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        fravarsgrunn:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: fravarsgrunn
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        fravarstype:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: fravarstype
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        funksjon:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: funksjon
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        kontrakt:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: kontrakt
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        lonnsart:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: lonnsart
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        lopenummer:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: lopenummer
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        objekt:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: objekt
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        organisasjonstype:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: organisasjonstype
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        personalressurskategori:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: personalressurskategori
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        prosjekt:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: prosjekt
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        prosjektart:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: prosjektart
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        ramme:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: ramme
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        stillingskode:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: stillingskode
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        uketimetall:
+          domain-name: administrasjon
+          package-name: kodeverk
+          resource-name: uketimetall
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        arbeidsforhold:
+          domain-name: administrasjon
+          package-name: personal
+          resource-name: arbeidsforhold
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        fastlonn:
+          domain-name: administrasjon
+          package-name: personal
+          resource-name: fastlonn
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        fasttillegg:
+          domain-name: administrasjon
+          package-name: personal
+          resource-name: fasttillegg
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        fravar:
+          domain-name: administrasjon
+          package-name: personal
+          resource-name: fravar
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        variabellonn:
+          domain-name: administrasjon
+          package-name: personal
+          resource-name: variabellonn
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        arbeidslokasjon:
+          domain-name: administrasjon
+          package-name: organisasjon
+          resource-name: arbeidslokasjon
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        organisasjonselement:
+          domain-name: administrasjon
+          package-name: organisasjon
+          resource-name: organisasjonselement
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        fullmakt:
+          domain-name: administrasjon
+          package-name: fullmakt
+          resource-name: fullmakt
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
+        rolle:
+          domain-name: administrasjon
+          package-name: fullmakt
+          resource-name: rolle
+          fullSyncIntervalInDays: 7
+          deltaSyncInterval: IMMEDIATE
