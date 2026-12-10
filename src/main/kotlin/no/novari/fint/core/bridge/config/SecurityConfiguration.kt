@@ -130,6 +130,6 @@ class SecurityConfiguration(
     private fun String.isOrgOrSubOrgOf(org: String) = this == org || endsWith(".$org")
 
     companion object {
-        val PERMITTED_ENDPOINTS = arrayOf("/actuator/**")
+        val PERMITTED_ENDPOINTS = arrayOf("/actuator/health", "/actuator/prometheus")
     }
 }
