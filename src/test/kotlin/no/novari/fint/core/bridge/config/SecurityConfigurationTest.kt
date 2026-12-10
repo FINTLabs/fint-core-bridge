@@ -3,6 +3,8 @@ package no.novari.fint.core.bridge.config
 import no.novari.fint.core.bridge.config.SecurityConfigurationTest.PingController
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 import org.mockito.BDDMockito.given
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.context.properties.EnableConfigurationProperties
@@ -262,6 +264,26 @@ class SecurityConfigurationTest(
         fun `a path outside the provider paths returns 403 for an adapter`() {
             ping(path = "/ping").andExpect { status { isForbidden() } }
             ping(path = "/administrasjon/personal/ping").andExpect { status { isForbidden() } }
+        }
+
+        @ParameterizedTest
+        @ValueSource(
+            strings = [
+                "/actuator/health",
+                "/actuator/health/liveness",
+                "/actuator/health/readiness",
+                "/actuator/prometheus",
+            ],
+        )
+        fun `a permitted endpoint needs no token`(path: String) {
+            // This test has no actuator, so a 404 shows that the request got through
+            ping(path = path, orgId = null, token = null).andExpect { status { isNotFound() } }
+        }
+
+        @ParameterizedTest
+        @ValueSource(strings = ["/actuator", "/actuator/env", "/actuator/loggers", "/actuator/heapdump"])
+        fun `another actuator path returns 401 without a token`(path: String) {
+            ping(path = path, orgId = null, token = null).andExpect { status { isUnauthorized() } }
         }
     }
 }
