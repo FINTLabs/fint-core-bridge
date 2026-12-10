@@ -23,8 +23,10 @@ class RegisterService(
                     .orgId(orgId)
                     .heartbeatIntervalInMinutes(adapterProperties.heartbeatIntervalInMinutes)
                     .username(adapterProperties.username)
-                    .capabilities(adapterProperties.adapterCapabilityToSet()),
-            )
+                    .capabilities(adapterProperties.adapterCapabilityToSet())
+                    .build(),
+            ).retrieve()
+            .toBodilessEntity()
     }
 
     companion object {
