@@ -107,7 +107,7 @@ class SecurityConfiguration(
     }
 
     /**
-     * The org of the request must be the org of this bridge or one of its sub-orgs.
+     * The org of the request must be the org of [BridgeProperties.orgId] or one of its sub-orgs.
      * The token must have the org of the request as an asset.
      */
     private fun hasBridgeOrg(
