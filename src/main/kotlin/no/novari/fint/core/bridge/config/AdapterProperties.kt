@@ -7,10 +7,8 @@ import java.util.HashSet
 @ConfigurationProperties("fint.bridge.adapter")
 class AdapterProperties(
     val heartbeatIntervalInMinutes: Int = 2,
-    val username: String? = null,
-    val password: String? = null,
-    val registrationId: String? = null,
-    val debug: Boolean = false,
+    val username: String,
+    val password: String,
     val capabilities: Map<String, AdapterCapability>,
 ) {
     fun adapterCapabilityToSet() = HashSet(capabilities.values)

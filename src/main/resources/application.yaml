@@ -17,7 +17,6 @@ management:
 fint:
   bridge:
     adapter:
-      debug: false
       id: https://novari.no/bridge
       registration-id: fint-core-bridge
       heartbeat-interval-in-minutes: 2
