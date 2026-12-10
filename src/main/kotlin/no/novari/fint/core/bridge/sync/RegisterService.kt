@@ -20,7 +20,7 @@ class RegisterService(
                     .adapterId(adapterProperties.adapterId)
                     .orgId(orgId)
                     .heartbeatIntervalInMinutes(adapterProperties.heartbeatIntervalInMinutes)
-                    .username(adapterProperties.username)
+                    .username(adapterProperties.credentials.username)
                     .capabilities(adapterProperties.adapterCapabilityToSet())
                     .build(),
             ).retrieve()
@@ -28,6 +28,6 @@ class RegisterService(
     }
 
     companion object {
-        const val REGISTER_PATH = "/provider/register"
+        const val REGISTER_PATH = "/register"
     }
 }
