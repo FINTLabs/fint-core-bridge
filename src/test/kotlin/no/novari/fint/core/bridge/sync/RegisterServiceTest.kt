@@ -35,15 +35,16 @@ class RegisterServiceTest {
             .fullSyncIntervalInDays(7)
             .deltaSyncInterval(IMMEDIATE)
             .build()
-    private val bridgeProperties = BridgeProperties(orgId = "novari.no", adapterId = "https://novari.no/bridge")
+    private val bridgeProperties = BridgeProperties(orgId = "novari.no")
     private val adapterProperties =
         AdapterProperties(
+            adapterId = "https://novari.no/bridge",
             heartbeatIntervalInMinutes = 4,
             username = "bridge@example.no",
             password = "test-only-password",
             capabilities = mapOf("personalressurs" to capability),
         )
-    private val registerService = RegisterService(builder.build(), bridgeProperties, adapterProperties)
+    private val registerService = RegisterService(builder.build(), adapterProperties)
 
     @Test
     fun `registration sends a POST to the provider registration endpoint`() {
