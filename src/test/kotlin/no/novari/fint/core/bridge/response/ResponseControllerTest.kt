@@ -6,6 +6,7 @@ import org.mockito.BDDMockito.given
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.web.OAuth2ResourceServerWebSecurityAutoConfiguration
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.http.MediaType
 import org.springframework.test.context.bean.override.mockito.MockitoBean
@@ -13,7 +14,10 @@ import org.springframework.test.web.servlet.MockHttpServletRequestDsl
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.post
 
-@WebMvcTest(ResponseController::class)
+@WebMvcTest(
+    ResponseController::class,
+    excludeAutoConfiguration = [OAuth2ResourceServerWebSecurityAutoConfiguration::class],
+)
 class ResponseControllerTest(
     @Autowired private val mockMvc: MockMvc,
 ) {

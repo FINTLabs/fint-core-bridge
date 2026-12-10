@@ -44,6 +44,6 @@ class WebConfig(
     fun trailingSlashFilter(): UrlHandlerFilter = UrlHandlerFilter.trailingSlashHandler("/**").wrapRequest().build()
 
     companion object {
-        private const val PROVIDER_PATH = "/{domainName}/{packageName}/provider"
+        const val PROVIDER_PATH = "/{domainName}/{packageName}/provider"
     }
 }

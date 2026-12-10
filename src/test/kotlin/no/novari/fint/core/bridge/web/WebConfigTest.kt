@@ -2,6 +2,7 @@ package no.novari.fint.core.bridge.web
 
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.web.OAuth2ResourceServerWebSecurityAutoConfiguration
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.context.annotation.Import
 import org.springframework.test.web.servlet.MockMvc
@@ -9,7 +10,10 @@ import org.springframework.test.web.servlet.get
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RestController
 
-@WebMvcTest(WebConfigTest.PingController::class)
+@WebMvcTest(
+    WebConfigTest.PingController::class,
+    excludeAutoConfiguration = [OAuth2ResourceServerWebSecurityAutoConfiguration::class],
+)
 @Import(WebConfigTest.PingController::class)
 class WebConfigTest(
     @Autowired private val mockMvc: MockMvc,
