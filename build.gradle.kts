@@ -26,10 +26,11 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
 
-    implementation("no.novari:fint-core-principal:4.2.0")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
+    runtimeOnly("io.micrometer:micrometer-registry-prometheus")
 
+    implementation("no.novari:fint-core-principal:4.2.0")
     implementation("no.fintlabs:fint-core-infra-models:3.4.3")
     implementation("no.novari:fint-core-information-model:0.10.0")
     implementation("no.fint:fint-event-model:3.0.1")
