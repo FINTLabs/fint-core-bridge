@@ -3,7 +3,6 @@ package no.novari.fint.core.bridge.sync
 import no.fintlabs.adapter.models.AdapterCapability
 import no.fintlabs.adapter.models.AdapterCapability.DeltaSyncInterval.IMMEDIATE
 import no.novari.fint.core.bridge.config.AdapterProperties
-import no.novari.fint.core.bridge.config.BridgeProperties
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.springframework.http.HttpMethod
@@ -23,7 +22,7 @@ import tools.jackson.databind.json.JsonMapper
 import kotlin.test.assertEquals
 
 class RegisterServiceTest {
-    private val builder = RestClient.builder().baseUrl("http://provider")
+    private val builder = RestClient.builder().baseUrl("http://test.felleskomponent.no/provider")
     private val server = MockRestServiceServer.bindTo(builder).build()
     private val jsonMapper = JsonMapper.builder().build()
     private val capability =
@@ -35,13 +34,18 @@ class RegisterServiceTest {
             .fullSyncIntervalInDays(7)
             .deltaSyncInterval(IMMEDIATE)
             .build()
-    private val bridgeProperties = BridgeProperties(orgId = "novari.no")
     private val adapterProperties =
         AdapterProperties(
             adapterId = "https://novari.no/bridge",
             heartbeatIntervalInMinutes = 4,
-            username = "bridge@example.no",
-            password = "test-only-password",
+            baseUrl = "http://test.felleskomponent.no/provider",
+            credentials =
+                AdapterProperties.Credentials(
+                    username = "bridge@example.no",
+                    password = "test-only-password",
+                    clientId = "test-client",
+                    clientSecret = "test-only-secret",
+                ),
             capabilities = mapOf("personalressurs" to capability),
         )
     private val registerService = RegisterService(builder.build(), adapterProperties)
@@ -49,7 +53,7 @@ class RegisterServiceTest {
     @Test
     fun `registration sends a POST to the provider registration endpoint`() {
         server
-            .expect(requestTo("http://provider/provider/register"))
+            .expect(requestTo("http://test.felleskomponent.no/provider/register"))
             .andExpect(method(HttpMethod.POST))
             .andRespond(withSuccess())
 

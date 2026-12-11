@@ -27,7 +27,7 @@ import kotlin.test.assertTrue
  * A mock server takes the place of Core 2 and keeps each request, so a test can read the pages.
  */
 class SyncSenderTest {
-    private val builder = RestClient.builder().baseUrl("http://provider")
+    private val builder = RestClient.builder().baseUrl("http://test.felleskomponent.no/provider")
     private val server = MockRestServiceServer.bindTo(builder).build()
     private val syncSender = SyncSender(builder.build())
     private val jsonMapper = JsonMapper.builder().build()
@@ -89,7 +89,10 @@ class SyncSenderTest {
 
             syncSender.fullSync("test.no", key, resources(1))
 
-            assertEquals(URI("http://provider/administrasjon/personal/personalressurs"), requests.single().uri)
+            assertEquals(
+                URI("http://test.felleskomponent.no/provider/administrasjon/personal/personalressurs"),
+                requests.single().uri,
+            )
         }
     }
 
