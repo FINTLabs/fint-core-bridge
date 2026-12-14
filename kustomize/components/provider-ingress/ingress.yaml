@@ -14,7 +14,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: 'Host(`REPLACE`) && HeadersRegexp(`x-org-id`, `REPLACE`) && PathPrefix(`/provider`)'
+      match: 'Host(`REPLACE`) && HeadersRegexp(`x-org-id`, `REPLACE`) && PathPrefix(`/administrasjon/{package:personal|kodeverk|organisasjon|fullmakt}/provider{suffix:/|$}`)'
       services:
         - name: fint-core-bridge
           namespace: REPLACE-DASHED
