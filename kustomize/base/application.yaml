@@ -1,0 +1,64 @@
+apiVersion: fintlabs.no/v1alpha1
+kind: Application
+metadata:
+  name: fint-core-bridge
+  namespace: REPLACE-DASHED
+  labels:
+    app.kubernetes.io/name: fint-core-bridge
+    app.kubernetes.io/instance: fint-core-bridge_REPLACE
+    app.kubernetes.io/component: provider
+    app.kubernetes.io/part-of: fint-core
+    fintlabs.no/team: core
+    fintlabs.no/org-id: REPLACE
+spec:
+  port: 8080
+  orgId: REPLACE
+  image: ghcr.io/fintlabs/fint-core-bridge:REPLACE
+  replicas: 1
+  # The bridge stores adapter connections and synchronization state in memory.
+  strategy:
+    type: Recreate
+  onePassword:
+    itemPath: REPLACE
+  ingress:
+    enabled: false
+  prometheus:
+    enabled: true
+    port: '8080'
+    path: /actuator/prometheus
+  probes:
+    startup:
+      path: /actuator/health/liveness
+      port: 8080
+      initialDelaySeconds: 0
+      failureThreshold: 30
+      periodSeconds: 10
+      timeoutSeconds: 3
+    readiness:
+      path: /actuator/health/readiness
+      port: 8080
+      initialDelaySeconds: 0
+      failureThreshold: 5
+      periodSeconds: 10
+      timeoutSeconds: 3
+    liveness:
+      path: /actuator/health/liveness
+      port: 8080
+      initialDelaySeconds: 0
+      failureThreshold: 5
+      periodSeconds: 10
+      timeoutSeconds: 3
+  env:
+    - name: JAVA_TOOL_OPTIONS
+      value: -XX:MaxRAMPercentage=80 -XX:+ExitOnOutOfMemoryError
+    - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+      value: 'true'
+    - name: FINT_BRIDGE_ORG_ID
+      value: REPLACE
+    - name: FINT_BRIDGE_CORE_PROVIDER_URL
+      value: REPLACE
+  resources:
+    limits:
+      memory: 3Gi
+    requests:
+      memory: 3Gi

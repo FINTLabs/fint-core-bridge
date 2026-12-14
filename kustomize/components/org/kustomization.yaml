@@ -1,0 +1,58 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+replacements:
+  - source:
+      kind: ConfigMap
+      name: fint-org
+      fieldPath: data.id-dotted
+    targets:
+      - select:
+          kind: Application
+          name: fint-core-bridge
+        fieldPaths:
+          - spec.orgId
+          - metadata.labels.[fintlabs.no/org-id]
+          - spec.env.[name=FINT_BRIDGE_ORG_ID].value
+  - source:
+      kind: ConfigMap
+      name: fint-org
+      fieldPath: data.id-dashed
+    targets:
+      - select:
+          kind: Application
+          name: fint-core-bridge
+        fieldPaths:
+          - metadata.namespace
+  - source:
+      kind: ConfigMap
+      name: fint-org
+      fieldPath: data.id-underscore
+    targets:
+      - select:
+          kind: Application
+          name: fint-core-bridge
+        fieldPaths:
+          - metadata.labels.[app.kubernetes.io/instance]
+        options:
+          delimiter: '_'
+          index: 1
+  - source:
+      kind: ConfigMap
+      name: fint-org
+      fieldPath: data.onepassword-itempath
+    targets:
+      - select:
+          kind: Application
+          name: fint-core-bridge
+        fieldPaths:
+          - spec.onePassword.itemPath
+  - source:
+      kind: ConfigMap
+      name: fint-org
+      fieldPath: data.core-provider-url
+    targets:
+      - select:
+          kind: Application
+          name: fint-core-bridge
+        fieldPaths:
+          - spec.env.[name=FINT_BRIDGE_CORE_PROVIDER_URL].value

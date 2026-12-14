@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fint-org
+  annotations:
+    config.kubernetes.io/local-config: 'true'
+data:
+  id-dotted: ofk.no
+  id-dashed: ofk-no
+  id-underscore: ofk_no
+  org-id-regex: '(^|\.)ofk\.no$'
+  host: beta.felleskomponent.no
+  core-provider-url: https://beta.felleskomponent.no/provider
+  # Provision this bridge-specific item before enabling the overlay.
+  onepassword-itempath: vaults/aks-beta-vault/items/fint-core-bridge-ofk-no-cluster-beta

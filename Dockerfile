@@ -1,0 +1,9 @@
+FROM gradle:9.9.2-jdk25 AS builder
+USER root
+COPY . .
+RUN ./gradlew --no-daemon :bootJar
+
+FROM gcr.io/distroless/java25
+ENV JAVA_TOOL_OPTIONS=-XX:+ExitOnOutOfMemoryError
+COPY --from=builder /home/gradle/build/libs/fint-core-bridge*.jar /data/app.jar
+CMD ["/data/app.jar"]
