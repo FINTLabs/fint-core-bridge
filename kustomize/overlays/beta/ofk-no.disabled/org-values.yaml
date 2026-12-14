@@ -9,8 +9,7 @@ data:
   id-dashed: ofk-no
   id-underscore: ofk_no
   org-id-regex: '(^|\.)ofk\.no$'
-  # Configure the bridge hostname before adding the provider-ingress component.
-  host: REPLACE-BRIDGE-HOST
+  host: beta.felleskomponent.no
   core-provider-url: https://beta.felleskomponent.no/provider
   # Provision this bridge-specific item before enabling the overlay.
   onepassword-itempath: vaults/aks-beta-vault/items/fint-core-bridge-ofk-no-cluster-beta

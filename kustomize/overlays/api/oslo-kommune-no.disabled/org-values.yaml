@@ -9,8 +9,7 @@ data:
   id-dashed: oslo-kommune-no
   id-underscore: oslo_kommune_no
   org-id-regex: '(^|\.)oslo\.kommune\.no$'
-  # Configure the bridge hostname before adding the provider-ingress component.
-  host: REPLACE-BRIDGE-HOST
+  host: api.felleskomponent.no
   core-provider-url: https://api.felleskomponent.no/provider
   # Provision this bridge-specific item before enabling the overlay.
   onepassword-itempath: vaults/aks-api-vault/items/fint-core-bridge-oslo-kommune-no-cluster-api

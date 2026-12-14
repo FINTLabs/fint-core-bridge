@@ -5,4 +5,4 @@ resources:
   - org-values.yaml
 components:
   - ../../../components/org
-# Add ../../../components/provider-ingress after configuring the bridge host.
+  - ../../../components/provider-ingress

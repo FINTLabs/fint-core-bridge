@@ -9,8 +9,7 @@ data:
   id-dashed: afk-no
   id-underscore: afk_no
   org-id-regex: '(^|\.)afk\.no$'
-  # Configure the bridge hostname before adding the provider-ingress component.
-  host: REPLACE-BRIDGE-HOST
+  host: api.felleskomponent.no
   core-provider-url: https://api.felleskomponent.no/provider
   # Provision this bridge-specific item before enabling the overlay.
   onepassword-itempath: vaults/aks-api-vault/items/fint-core-bridge-afk-no-cluster-api
