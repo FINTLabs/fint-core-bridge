@@ -55,4 +55,4 @@ replacements:
           kind: Application
           name: fint-core-bridge
         fieldPaths:
-          - spec.env.[name=FINT_BRIDGE_CORE_PROVIDER_URL].value
+          - spec.env.[name=FINT_BRIDGE_ADAPTER_BASEURL].value
