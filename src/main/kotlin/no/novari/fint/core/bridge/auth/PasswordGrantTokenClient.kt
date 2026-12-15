@@ -52,6 +52,7 @@ class PasswordGrantTokenClient(
                 restClient
                     .post()
                     .uri(tokenUri)
+                    .headers { it.setBasicAuth(credentials.clientId, credentials.clientSecret) }
                     .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                     .body(form())
                     .retrieve()
@@ -67,8 +68,6 @@ class PasswordGrantTokenClient(
     private fun form() =
         LinkedMultiValueMap<String, String>().apply {
             add("grant_type", "password")
-            add("client_id", credentials.clientId)
-            add("client_secret", credentials.clientSecret)
             add("username", credentials.username)
             add("password", credentials.password)
             add("scope", SCOPE)

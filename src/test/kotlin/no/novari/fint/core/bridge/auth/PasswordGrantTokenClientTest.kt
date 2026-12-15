@@ -48,12 +48,10 @@ class PasswordGrantTokenClientTest {
     private val restClient = core2Builder.build()
 
     @Test
-    fun `a token request sends the password grant form to the token endpoint`() {
+    fun `a token request authenticates with Basic auth and sends the password grant form`() {
         val form =
             LinkedMultiValueMap<String, String>().apply {
                 add("grant_type", "password")
-                add("client_id", "test-client")
-                add("client_secret", "test-only-secret")
                 add("username", "bridge@example.no")
                 add("password", "test-only-password")
                 add("scope", "fint-adapter")
@@ -61,6 +59,12 @@ class PasswordGrantTokenClientTest {
         idp
             .expect(requestTo(TOKEN_URI))
             .andExpect(method(HttpMethod.POST))
+            .andExpect(
+                header(
+                    HttpHeaders.AUTHORIZATION,
+                    "Basic " + HttpHeaders.encodeBasicAuth("test-client", "test-only-secret", null),
+                ),
+            )
             .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_FORM_URLENCODED))
             .andExpect(content().formData(form))
             .andRespond(withToken("first"))
