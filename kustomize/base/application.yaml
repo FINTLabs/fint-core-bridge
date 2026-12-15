@@ -55,7 +55,7 @@ spec:
       value: 'true'
     - name: FINT_BRIDGE_ORG_ID
       value: REPLACE
-    - name: FINT_BRIDGE_CORE_PROVIDER_URL
+    - name: FINT_BRIDGE_ADAPTER_BASEURL
       value: REPLACE
   resources:
     limits:
