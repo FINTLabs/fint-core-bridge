@@ -22,6 +22,5 @@ class SseController(
         @PathVariable domainName: String,
         @PathVariable packageName: String,
         @PathVariable id: String,
-    ): ResponseEntity<SseEmitter> =
-        ResponseEntity.ok(sseService.subscribe(SubscriptionKey.of(domainName, packageName, orgId), id, client))
+    ): ResponseEntity<SseEmitter> = ResponseEntity.ok(sseService.subscribe(SubscriptionKey.of(domainName, packageName, orgId), id, client))
 }
