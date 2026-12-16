@@ -8,6 +8,7 @@ import org.springframework.http.MediaType
 import org.springframework.http.client.ClientHttpRequestInterceptor
 import org.springframework.util.LinkedMultiValueMap
 import org.springframework.web.client.RestClient
+import org.springframework.web.client.RestClientResponseException
 import org.springframework.web.client.body
 import java.time.Clock
 import java.time.Duration
@@ -41,13 +42,16 @@ class PasswordGrantTokenClient(
     /** Forgets the token, so the next request gets a new one. */
     @Synchronized
     private fun evict() {
+        logger.debug("Evicting cached core2 access token after HTTP 401")
         cached = null
     }
 
     private fun AccessToken.isValid() = clock.instant() < expiresAt.minus(EXPIRY_MARGIN)
 
-    private fun fetch(): AccessToken =
-        try {
+    private fun fetch(): AccessToken {
+        val started = System.nanoTime()
+        logger.debug("Core2 token request starting")
+        return try {
             val response =
                 restClient
                     .post()
@@ -58,11 +62,20 @@ class PasswordGrantTokenClient(
                     .body<TokenResponse>()
 
             val accessToken = checkNotNull(response?.accessToken) { "The token response has no access_token" }
-            AccessToken(accessToken, clock.instant().plusSeconds(response.expiresIn))
+            AccessToken(accessToken, clock.instant().plusSeconds(response.expiresIn)).also {
+                logger.debug("Core2 token request succeeded: elapsedMs={}", (System.nanoTime() - started) / 1_000_000)
+            }
         } catch (e: Exception) {
-            logger.error("The token request to {} failed: {}", tokenUri, e.message)
+            logger
+                .error(
+                    "Core2 token request failed: status={}, elapsedMs={}, errorType={}",
+                    (e as? RestClientResponseException)?.statusCode?.value(),
+                    (System.nanoTime() - started) / 1_000_000,
+                    e.javaClass.name,
+                )
             throw e
         }
+    }
 
     private fun form() =
         LinkedMultiValueMap<String, String>().apply {
