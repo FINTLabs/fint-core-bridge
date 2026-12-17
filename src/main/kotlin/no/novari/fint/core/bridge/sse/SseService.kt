@@ -38,6 +38,7 @@ class SseService(
             }
             try {
                 registerService.register(key.orgId) // Register to core2 when the provider registers.
+                it.send(SseEmitter.event().comment("Heartbeat").reconnectTime(5000L))
                 sseStore.add(key, it)
                 logger.debug("SSE subscription stored: key={}, id={}, elapsedMs={}", key, id, elapsedMillis(started))
             } catch (error: Exception) {
